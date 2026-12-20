@@ -132,9 +132,43 @@
       });
       const min = +calc.dataset.min || 0; let minNote = "";
       if (min && total < min) { total = min; minNote = " (" + calc.dataset.minNote + ")"; }
+      const hasKitchen = [...calc.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked')].some((el) => (el.dataset.label || "").toLowerCase() === "кухня");
+      const styleNote = calc.dataset.tryon && hasKitchen ? " Хочу кухню как на фото: «" + calc.dataset.tryon + "»." : "";
       animateTo(total);
-      setMessage(calc.dataset.message.replace("{выбор}", picks.join(", ")).replace("{итого}", (total > 0 ? fmt(total) : "уточнить") + minNote));
+      setMessage(calc.dataset.message.replace("{выбор}", picks.join(", ")).replace("{стиль}", styleNote).replace("{итого}", (total > 0 ? fmt(total) : "уточнить") + minNote));
     };
     calc.addEventListener("input", update); calc.addEventListener("change", update); update();
+  }
+
+  // ---- примерка кухни: выбор стиля и подстановка в заказ
+  const tryon = document.querySelector("[data-s-tryon]");
+  if (tryon) {
+    const imgs = [...tryon.querySelectorAll("[data-s-tryon-img]")];
+    const cap = tryon.querySelector("[data-s-tryon-caption]");
+    const lookBtns = [...tryon.querySelectorAll("[data-s-tryon-style]")];
+    const pick = tryon.querySelector("[data-s-tryon-pick]");
+    const show = (i) => {
+      imgs.forEach((im, k) => im.classList.toggle("is-on", k === i));
+      lookBtns.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
+      if (cap) cap.textContent = lookBtns[i]?.dataset.caption || lookBtns[i]?.dataset.label || "";
+    };
+    lookBtns.forEach((b, i) => b.addEventListener("click", () => show(i)));
+    show(0);
+    if (pick) pick.addEventListener("click", (e) => {
+      e.preventDefault();
+      const active = lookBtns.find((b) => b.getAttribute("aria-pressed") === "true") || lookBtns[0];
+      const label = active ? active.dataset.label || "" : "";
+      const calcEl = document.querySelector("[data-s-calc]");
+      if (calcEl) {
+        calcEl.dataset.tryon = label;
+        const kitchen = [...calcEl.querySelectorAll('input[type="checkbox"], input[type="radio"]')].find((el) => (el.dataset.label || "").toLowerCase() === "кухня");
+        if (kitchen) kitchen.checked = true;
+        calcEl.dispatchEvent(new Event("change"));
+        calcEl.classList.add("is-picked");
+        setTimeout(() => calcEl.classList.remove("is-picked"), 1400);
+      }
+      const target = document.getElementById("widget") || calcEl;
+      if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
   }
 })();

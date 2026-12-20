@@ -201,3 +201,31 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
   .s-dock .s-btn { flex: 1; min-height: 48px; font-size: .88rem; padding: 0 .9em; white-space: nowrap; }
   .s-dock .s-btn:first-child { flex: 1.7; }
 }
+
+/* примерка кухни */
+.s-tryon__wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, 1fr); gap: 16px; align-items: start; }
+.s-tryon__stage { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--c-surface); border: 1px solid var(--hair); }
+.s-tryon__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.s-tryon__img.is-on { opacity: 1; }
+.s-tryon__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 14px; font-size: .92rem; font-weight: 600; line-height: 1.35; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); }
+.s-tryon__panel { display: grid; gap: 12px; align-content: start; }
+.s-tryon__styles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.s-tryon__style { display: grid; gap: 8px; padding: 8px; border: 1px solid var(--hair); border-radius: 12px; background: var(--c-surface); color: var(--c-ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.s-tryon__style img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; pointer-events: none; }
+.s-tryon__style span { font-size: .88rem; font-weight: 600; line-height: 1.25; padding: 0 2px 2px; }
+.s-tryon__style[aria-pressed="true"] { border-color: var(--c-accent); background: var(--tint); }
+.s-tryon__style:active { transform: scale(.99); }
+.s-tryon__pick { width: 100%; }
+.s-widget.is-picked { box-shadow: 0 0 0 2px var(--c-accent), var(--shadow); }
+@media (hover: hover) and (pointer: fine) { .s-tryon__style:hover { border-color: color-mix(in srgb, var(--c-accent) 60%, var(--hair)); } }
+@media (max-width: 960px) {
+  .s-tryon__wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .s-tryon__styles { gap: 8px; }
+  .s-tryon__style { padding: 6px; gap: 6px; }
+  .s-tryon__style img { aspect-ratio: 16 / 10; }
+  .s-tryon__style span { font-size: .82rem; padding: 0 2px 3px; }
+  .s-tryon__cap { font-size: .85rem; padding: 24px 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .s-tryon__img { transition: none; } }
