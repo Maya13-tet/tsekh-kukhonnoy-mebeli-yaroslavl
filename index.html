@@ -47,14 +47,14 @@
       
       <figure class="s-hero__photo"><img class="" src="assets/hero.webp" alt="Кухня в графите с белым фартуком и встроенной духовкой" loading="lazy" decoding="async"><figcaption>Кухня по индивидуальному проекту</figcaption></figure>
     </div>
-    <div class="s-hero__widget" id="widget"><form class="s-widget" data-s-calc data-base="0" data-min="0" data-min-note="минимальный заказ" data-per="{}" data-message="Здравствуйте! Хочу обсудить мебель: {выбор}. Предварительная стоимость: {итого}. Подскажите, пожалуйста, точный расчёт и когда можно договориться о замере?" onsubmit="return false">
-      <h2 class="s-widget__title">Рассчитать мебель</h2>
-      <fieldset><legend>Что нужно</legend><div class="s-chips s-chips--col"><label class="s-chip s-chip--row"><input type="radio" name="product" value="0" data-label="Кухня" data-price="0" checked><span>Кухня</span></label><label class="s-chip s-chip--row"><input type="radio" name="product" value="1" data-label="Шкаф или шкаф-купе" data-price="0"><span>Шкаф или шкаф-купе</span></label><label class="s-chip s-chip--row"><input type="radio" name="product" value="2" data-label="Корпусная мебель" data-price="0"><span>Корпусная мебель</span></label><label class="s-chip s-chip--row"><input type="radio" name="product" value="3" data-label="Столешница или стеновая панель" data-price="0"><span>Столешница или стеновая панель</span></label><label class="s-chip s-chip--row"><input type="radio" name="product" value="4" data-label="Качественная сборка мебели" data-price="0"><span>Качественная сборка мебели</span></label></div></fieldset>
+    <div class="s-hero__widget" id="widget"><form class="s-widget" data-s-calc data-from="1" data-base="0" data-min="0" data-min-note="минимальный заказ" data-per="{}" data-message="Здравствуйте! Хочу обсудить заказ: {выбор}. Предварительная стоимость: {итого}. Подскажите, пожалуйста, точный расчёт и когда можно договориться о замере?" onsubmit="return false">
+      <h2 class="s-widget__title">Собрать свой заказ</h2>
+      <fieldset><legend>Что нужно - можно несколько</legend><div class="s-chips s-chips--col"><label class="s-chip s-chip--row"><input type="checkbox" name="need" value="0" data-label="Кухня" data-price="100000" checked><span>Кухня</span><b>от 100 000 ₽</b></label><label class="s-chip s-chip--row"><input type="checkbox" name="need" value="1" data-label="Шкаф или шкаф-купе" data-price="50000"><span>Шкаф или шкаф-купе</span><b>от 50 000 ₽</b></label><label class="s-chip s-chip--row"><input type="checkbox" name="need" value="2" data-label="Кухонная мойка" data-price="8000"><span>Кухонная мойка</span><b>от 8 000 ₽</b></label><label class="s-chip s-chip--row"><input type="checkbox" name="need" value="3" data-label="Сборка мебели" data-price="5000"><span>Сборка мебели</span><b>от 5 000 ₽</b></label><label class="s-chip s-chip--row"><input type="checkbox" name="need" value="4" data-label="Другое: корпусная мебель, столешницы, панели" data-price="0"><span>Другое: корпусная мебель, столешницы, панели</span></label></div></fieldset>
       <fieldset><legend>Что уже есть</legend><div class="s-chips s-chips--col"><label class="s-chip s-chip--row"><input type="radio" name="readiness" value="0" data-label="Размеры" data-price="0" checked><span>Размеры</span></label><label class="s-chip s-chip--row"><input type="radio" name="readiness" value="1" data-label="Фото помещения" data-price="0"><span>Фото помещения</span></label><label class="s-chip s-chip--row"><input type="radio" name="readiness" value="2" data-label="Нужен замер" data-price="0"><span>Нужен замер</span></label><label class="s-chip s-chip--row"><input type="radio" name="readiness" value="3" data-label="Нужна консультация" data-price="0"><span>Нужна консультация</span></label></div></fieldset>
-      <p class="s-total"><span>Примерная стоимость</span><b data-s-total>–</b></p>
-      <p class="s-note" style="margin-top:0">Стоимость примерная. Точный расчёт - после консультации со специалистами.</p>
+      <p class="s-total"><span>Ориентир</span><b data-s-total>–</b></p>
+      <p class="s-note" style="margin-top:0">Сумма минимальных цен. Точный расчёт - после замера и консультации со специалистами.</p>
       <div class="s-bubble" aria-live="polite"><span class="s-bubble__label">Ваше сообщение</span><p data-s-bubble></p></div>
-      <div class="s-send"><a class="s-btn s-btn--wide" data-s-msg="whatsapp" href="#">Отправить в WhatsApp</a></div>
+      <div class="s-send"><a class="s-btn s-btn--wide" data-s-msg="whatsapp" href="#">Отправить заказ в WhatsApp</a></div>
       <p class="s-send__note" data-s-copied hidden>Текст скопирован – вставьте его в чат.</p>
       
     </form></div>
@@ -64,26 +64,26 @@
   
 
   <section class="s-section s-reveal" id="prices">
-    <header class="s-section__head"><h2>Что можно заказать</h2><p>Стоимость зависит от размеров, материалов и фурнитуры. Цены примерные - точный расчёт цех делает после замера и консультации со специалистами.</p></header>
+    <header class="s-section__head"><h2>Что можно заказать</h2><p>Ниже - минимальные цены на основные позиции. Точная стоимость зависит от размеров, материалов и фурнитуры.</p></header>
     <div class="s-board"><div class="s-board__group">
       <h3 class="s-board__title">Кухни и корпусная мебель</h3>
       <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Кухня по вашим размерам<em>материалы и фурнитуру подбираем вместе</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Шкаф или шкаф-купе<em>в спальню, прихожую или гардеробную</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Кухня по вашим размерам<em>материалы и фурнитуру подбираем вместе</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">от 100 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Шкаф или шкаф-купе<em>в спальню, прихожую или гардеробную</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">от 50 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Кухонные мойки<em>врезные и накладные</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">от 8 000 ₽</span></li>
         <li class="s-board__row"><span class="s-board__name">Корпусная мебель<em>прихожие, тумбы, столы</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
         <li class="s-board__row"><span class="s-board__name">Столешницы и стеновые панели<em>под ваш интерьер</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Кухонные мойки<em>врезные и накладные</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
       </ul>
     </div>
 <div class="s-board__group">
       <h3 class="s-board__title">Качественная сборка мебели</h3>
       <ul class="s-board__list">
-        <li class="s-board__row"><span class="s-board__name">Сборка кухни<em>на месте, с подключением техники</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Сборка шкафа-купе<em>на месте, по проекту</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
-        <li class="s-board__row"><span class="s-board__name">Сборка корпусной мебели<em>прихожие, тумбы, столы</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">уточнить</span></li>
+        <li class="s-board__row"><span class="s-board__name">Сборка кухни<em>на месте, с подключением техники</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">от 5 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Сборка шкафа-купе<em>на месте, по проекту</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">от 5 000 ₽</span></li>
+        <li class="s-board__row"><span class="s-board__name">Сборка корпусной мебели<em>прихожие, тумбы, столы</em></span><span class="s-board__dots" aria-hidden="true"></span><span class="s-board__price">от 5 000 ₽</span></li>
       </ul>
     </div></div>
-    <p class="s-note">Стоимость примерная и зависит от размеров, материалов и фурнитуры. Точный расчёт - после замера и консультации со специалистами.</p>
+    <p class="s-note">Точный расчёт - после замера и консультации со специалистами.</p>
   </section>
 
   <section class="s-section s-reveal">
@@ -121,7 +121,7 @@
 
   <section class="s-section s-reveal">
     <header class="s-section__head"><h2>Частые вопросы</h2></header>
-    <div class="s-faq"><details><summary>Где посмотреть работы?</summary><p>Ярославль, улица Вспольинское Поле, 18. Пн-пт 10:00-18:00, суббота и воскресенье - выходные. Фото работ есть в галерее на этой странице и в карточке Яндекса.</p></details><details><summary>Сколько стоит?</summary><p>Цены примерные: стоимость зависит от размеров, материалов и фурнитуры. Точный расчёт - после замера и консультации со специалистами.</p></details><details><summary>Что заказывают?</summary><p>Кухни, шкафы-купе, корпусную мебель, столешницы и стеновые панели, а также качественную сборку мебели.</p></details><details><summary>Как связаться?</summary><p>WhatsApp или телефон +7 (962) 200-99-05.</p></details></div>
+    <div class="s-faq"><details><summary>Где посмотреть работы?</summary><p>Ярославль, улица Вспольинское Поле, 18. Пн-пт 10:00-18:00, суббота и воскресенье - выходные. Фото работ есть в галерее на этой странице и в карточке Яндекса.</p></details><details><summary>Сколько стоит?</summary><p>Кухни - от 100 000 ₽, шкафы-купе - от 50 000 ₽, кухонные мойки - от 8 000 ₽, сборка - от 5 000 ₽. Точная стоимость зависит от размеров, материалов и фурнитуры и считается после замера.</p></details><details><summary>Что заказывают?</summary><p>Кухни, шкафы-купе, корпусную мебель, столешницы и стеновые панели, а также качественную сборку мебели.</p></details><details><summary>Как связаться?</summary><p>WhatsApp или телефон +7 (962) 200-99-05.</p></details></div>
   </section>
 
   <section class="s-section s-final s-reveal" id="contacts">

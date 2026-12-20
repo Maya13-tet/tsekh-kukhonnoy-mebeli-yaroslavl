@@ -102,13 +102,15 @@
   const calc = document.querySelector("[data-s-calc]");
   if (calc) {
     const per = JSON.parse(calc.dataset.per || "{}"); // { "canvas": "area" } – цена варианта умножается на значение поля area
+    const fromPrefix = calc.dataset.from === "1"; // цены «от»: итог показываем как «от N ₽»
+    const fmt = (v) => (fromPrefix ? "от " : "") + rub(v);
     const totalEl = calc.querySelector("[data-s-total]");
     let shown = 0;
     const animateTo = (v) => {
       if (v <= 0) { totalEl.textContent = "уточнить"; shown = 0; return; }
-      if (reduce) { totalEl.textContent = rub(v); shown = v; return; }
+      if (reduce) { totalEl.textContent = fmt(v); shown = v; return; }
       const from = shown, t0 = performance.now();
-      const step = (t) => { const k = Math.min(1, (t - t0) / 280); totalEl.textContent = rub(from + (v - from) * k); if (k < 1) requestAnimationFrame(step); else shown = v; };
+      const step = (t) => { const k = Math.min(1, (t - t0) / 280); totalEl.textContent = fmt(from + (v - from) * k); if (k < 1) requestAnimationFrame(step); else shown = v; };
       requestAnimationFrame(step);
     };
     const val = (id) => { const el = calc.querySelector(`input[type=range][name="${id}"]`); return el ? +el.value : 1; };
@@ -131,7 +133,7 @@
       const min = +calc.dataset.min || 0; let minNote = "";
       if (min && total < min) { total = min; minNote = " (" + calc.dataset.minNote + ")"; }
       animateTo(total);
-      setMessage(calc.dataset.message.replace("{выбор}", picks.join(", ")).replace("{итого}", (total > 0 ? rub(total) : "уточнить") + minNote));
+      setMessage(calc.dataset.message.replace("{выбор}", picks.join(", ")).replace("{итого}", (total > 0 ? fmt(total) : "уточнить") + minNote));
     };
     calc.addEventListener("input", update); calc.addEventListener("change", update); update();
   }
