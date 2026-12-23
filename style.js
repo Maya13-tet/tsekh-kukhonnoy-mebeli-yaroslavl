@@ -42,13 +42,19 @@
       window.open(url, "_blank", "noopener"); return;
     }
     // Telegram, ВКонтакте и MAX не принимают готовый текст по ссылке: копируем его и открываем чат
-    try { await navigator.clipboard.writeText(message); } catch (_) {}
+    try { navigator.clipboard.writeText(message).catch(() => {}); } catch (_) {}
     const note = a.closest("form, .s-contacts")?.parentElement?.querySelector("[data-s-copied]") || document.querySelector("[data-s-copied]");
     if (note) { note.hidden = false; setTimeout(() => (note.hidden = true), 4000); }
     if (kind === "vk") {
       const vk = body.dataset.vk;
       const slug = isSlot(vk) ? "" : String(vk).replace(/^@/, "").replace(/^https?:\/\/(m\.)?vk\.(com|ru)\//, "").replace(/\/$/, "");
       window.open("https://vk.me/" + slug, "_blank", "noopener"); return;
+    }
+    if (kind === "max") {
+      const mx = body.dataset.max;
+      if (isSlot(mx)) return;
+      const url = /^https?:\/\//.test(mx) ? mx : "https://max.ru/" + String(mx).replace(/^@/, "");
+      window.open(url, "_blank", "noopener"); return;
     }
     const tg = body.dataset.tg; const user = isSlot(tg) ? "" : String(tg).replace(/^@|https?:\/\/t\.me\//g, "");
     window.open("https://t.me/" + user, "_blank", "noopener");
